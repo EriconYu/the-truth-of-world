@@ -30,6 +30,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   # Source: https://github.com/6tail/tyme4dart (package name: tyme).
   # Vendored so Web builds remain reproducible without network access.
   tyme:

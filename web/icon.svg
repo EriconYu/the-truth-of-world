@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="72" fill="#13231f"/>
+  <circle cx="256" cy="256" r="172" fill="none" stroke="#5f806f" stroke-width="10" stroke-dasharray="128 34 56 45"/>
+  <circle cx="256" cy="256" r="132" fill="none" stroke="#d2a860" stroke-width="7" stroke-dasharray="72 32" opacity=".8"/>
+  <path d="M104 264c42-64 93-96 152-96s110 32 152 96c-42 54-93 81-152 81s-110-27-152-81Z" fill="none" stroke="#e7ebe2" stroke-width="11" stroke-linejoin="round" opacity=".86"/>
+  <circle cx="256" cy="256" r="61" fill="#b34f3f"/>
+  <text x="256" y="289" fill="#f4f0df" font-family="Source Han Sans CN, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="92" text-anchor="middle">观</text>
+</svg>

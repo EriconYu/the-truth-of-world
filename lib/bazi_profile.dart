@@ -96,33 +96,22 @@ class BaziProfile {
 
   ElementPresence element(String name) =>
       elements.firstWhere((element) => element.name == name);
+}
 
-  String get rhythmLabel {
-    if (yangRatio >= 0.7) return '外放而迅捷';
-    if (yangRatio <= 0.3) return '内敛而绵长';
-    return '动静相参';
-  }
+enum YearRelationKind { branchCombine, branchOpposite, branchHarm, stemCombine }
 
-  String elementVerb(String name) => switch (name) {
-    '木' => '生长、伸展与建立方向',
-    '火' => '照见、表达与推动显化',
-    '土' => '承载、整合与维持秩序',
-    '金' => '分辨、收束与形成边界',
-    '水' => '感知、流动与保存潜能',
-    _ => '',
-  };
+class YearRelation {
+  const YearRelation({
+    required this.kind,
+    required this.pillarIndex,
+    required this.current,
+    required this.natal,
+  });
 
-  String get structuralReading {
-    final dominantText = elementVerb(dominant.name);
-    final masterText = elementVerb(dayMasterElement);
-    if (dominant.name == dayMasterElement) {
-      return '${dayMaster.getName()}$dayMasterElement为日主，$dominantText在结构中反复出现。力量容易从自身发动，也需要留意同一种倾向持续加深后的惯性。';
-    }
-    return '${dayMaster.getName()}$dayMasterElement为日主，以$masterText回应世界；结构中${dominant.name}的声量更大，$dominantText会成为一股经常参与选择的力量。';
-  }
-
-  String get quietReading =>
-      '${quiet.name}在这张结构图中较少显现。它不等于“缺失”或“不好”，更像一种不常自动启动的能力：${elementVerb(quiet.name)}，需要在具体环境与行动中被唤起。';
+  final YearRelationKind kind;
+  final int pillarIndex;
+  final String current;
+  final String natal;
 }
 
 class YearInfluence {
@@ -155,30 +144,49 @@ class YearInfluence {
       scores[name] = scores[name]! + weight;
     }
 
-    final relations = <String>[];
-    final labels = ['年', '月', '日', '时'];
+    final relations = <YearRelation>[];
     final currentBranch = pillar.getEarthBranch();
     final currentStem = pillar.getHeavenStem();
     for (var index = 0; index < profile.pillars.length; index++) {
       final natal = profile.pillars[index];
       if (natal.getEarthBranch().getCombine() == currentBranch) {
         relations.add(
-          '今岁${currentBranch.getName()}与${labels[index]}支${natal.getEarthBranch().getName()}相合',
+          YearRelation(
+            kind: YearRelationKind.branchCombine,
+            pillarIndex: index,
+            current: currentBranch.getName(),
+            natal: natal.getEarthBranch().getName(),
+          ),
         );
       }
       if (natal.getEarthBranch().getOpposite() == currentBranch) {
         relations.add(
-          '今岁${currentBranch.getName()}与${labels[index]}支${natal.getEarthBranch().getName()}相冲',
+          YearRelation(
+            kind: YearRelationKind.branchOpposite,
+            pillarIndex: index,
+            current: currentBranch.getName(),
+            natal: natal.getEarthBranch().getName(),
+          ),
         );
       }
       if (natal.getEarthBranch().getHarm() == currentBranch) {
         relations.add(
-          '今岁${currentBranch.getName()}与${labels[index]}支${natal.getEarthBranch().getName()}相害',
+          YearRelation(
+            kind: YearRelationKind.branchHarm,
+            pillarIndex: index,
+            current: currentBranch.getName(),
+            natal: natal.getEarthBranch().getName(),
+          ),
         );
       }
       if (natal.getHeavenStem().getCombine() == currentStem) {
         relations.add(
-          '今岁${currentStem.getName()}与${labels[index]}干${natal.getHeavenStem().getName()}相合',
+          YearRelation(
+            kind: YearRelationKind.stemCombine,
+            pillarIndex: index,
+            current: currentStem.getName(),
+            natal: natal.getHeavenStem().getName(),
+          ),
         );
       }
     }
@@ -192,5 +200,5 @@ class YearInfluence {
 
   final SixtyCycle pillar;
   final Map<String, double> elementScores;
-  final List<String> relations;
+  final List<YearRelation> relations;
 }
