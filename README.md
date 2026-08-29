@@ -21,6 +21,32 @@
 - [《观我：产品哲学与命象模型》](docs/PRODUCT_PHILOSOPHY.md)：四柱的代际含义、如何超脱线性时间，以及产品应该怎样表达这套世界观
 - [《共创演化记录》](docs/EVOLUTION.md)：原始问题、理解转向、参与模型、产品结果与代码提交
 
+## 开发
+
+需要先安装 Flutter，并确保 `flutter` 已加入 `PATH`。
+
+macOS / Linux 使用 Make，直接执行 `make` 会显示帮助：
+
 ```bash
-flutter run -d chrome
+make
+make run
+make build
 ```
+
+Windows PowerShell：
+
+```powershell
+.\scripts\guanwo.ps1
+.\scripts\guanwo.ps1 run
+.\scripts\guanwo.ps1 build
+```
+
+Windows CMD：
+
+```bat
+scripts\guanwo.cmd
+scripts\guanwo.cmd run
+scripts\guanwo.cmd build
+```
+
+`build` 的 Web 产物位于 `build/web`。另外还提供 `get`、`analyze`、`test` 和 `clean` 命令。

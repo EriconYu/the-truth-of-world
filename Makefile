@@ -1,3 +1,8 @@
+.DEFAULT_GOAL := help
+
+FLUTTER ?= flutter
+DEVICE ?= chrome
+
 .PHONY: help get analyze test build run clean
 
 help:
@@ -10,19 +15,19 @@ help:
 	@echo "  make clean    清理构建产物"
 
 get:
-	flutter pub get
+	$(FLUTTER) pub get
 
 analyze:
-	flutter analyze --no-fatal-infos
+	$(FLUTTER) analyze --no-fatal-infos
 
 test:
-	flutter test
+	$(FLUTTER) test
 
 build: get
-	flutter build web --release
+	$(FLUTTER) build web --release
 
 run: get
-	flutter run -d chrome
+	$(FLUTTER) run -d $(DEVICE)
 
 clean:
-	flutter clean
+	$(FLUTTER) clean
