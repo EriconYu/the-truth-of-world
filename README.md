@@ -1,16 +1,16 @@
-# bazi_calendar
+# 观我
 
-A new Flutter project.
+一个以中国传统时空观描绘“人”的 Flutter 原型。
 
-## Getting Started
+它以四柱作为出生时空截面，但不把人压缩为吉凶或性格标签。当前版本会呈现：
 
-This project is a starting point for a Flutter application.
+- 由天干、藏干与月令采样形成的五行关系场
+- 年、月、日、时四个位置中的显露与潜藏
+- 天、地、人三层结构
+- 当年干支进入本命后形成的合、冲、害关系
 
-A few resources to get you started if this is your first Flutter project:
+历法计算由仓库内置的 [tyme4dart](https://github.com/6tail/tyme4dart) 提供，出生信息只在本地处理。
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter run -d chrome
+```

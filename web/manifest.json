@@ -1,12 +1,12 @@
 {
-    "name": "bazi_calendar",
-    "short_name": "bazi_calendar",
+    "name": "观我 · 人的时空命象",
+    "short_name": "观我",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#EEF0EB",
+    "theme_color": "#13231F",
+    "description": "以中国传统时空观呈现一个人与世界相互生成的方式。",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {
