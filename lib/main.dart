@@ -937,7 +937,7 @@ class _PillarMatrix extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final labels = ['年 · 来处', '月 · 所处', '日 · 自身', '时 · 所向'];
+    final labels = ['年 · 祖脉', '月 · 父母 / 家门', '日 · 自身 / 配偶', '时 · 子息 / 归宿'];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
