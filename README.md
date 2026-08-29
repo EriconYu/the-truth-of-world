@@ -1,5 +1,7 @@
 # 观我
 
+[![CI](https://github.com/EriconYu/the-truth-of-world/actions/workflows/ci.yml/badge.svg)](https://github.com/EriconYu/the-truth-of-world/actions/workflows/ci.yml)
+
 一个以中国传统时空观描绘“人”的 Flutter 原型。它把人理解为祖脉、家门、关系、时序与个人选择持续交汇和生成的过程。
 
 > 我还不知道它最后会成为怎样的产品。我只是在持续思考“人应该怎样被理解”，再让这些尚未完成的想法先长成可以运行、可以质疑的东西。
@@ -15,15 +17,29 @@
 
 历法计算由仓库内置的 [tyme4dart](https://github.com/6tail/tyme4dart) 提供，出生信息只在本地处理。
 
-这个项目的两个思想入口：
+## 项目边界
+
+“观我”呈现的是一种结构观察，不提供确定的吉凶判断、性格诊断或人生处方。历法事实、可视化采样和哲学解释是三个不同层次；人的经历、环境与选择始终不能被一张图替代。
+
+当前版本没有服务端，出生日期和时间不会被上传或保存。Web 字体、图标与 CanvasKit 均随构建产物本地提供，不请求 Google CDN。任何改变这些边界的功能，都应先经过明确的隐私讨论。
+
+## 思想入口
 
 - [《我还不知道答案，但我想先把问题留下来》](docs/ORIGIN_NOTE.md)：为什么开始，以及一个人与 AI 如何共同把思考变成实现
 - [《观我：产品哲学与命象模型》](docs/PRODUCT_PHILOSOPHY.md)：四柱的代际含义、如何超脱线性时间，以及产品应该怎样表达这套世界观
 - [《共创演化记录》](docs/EVOLUTION.md)：原始问题、理解转向、参与模型、产品结果与代码提交
 
+## 项目结构
+
+- `lib/`：命象数据模型、本地化、关系场绘制与界面
+- `test/`：核心计算与移动端交互测试
+- `docs/`：项目起源、产品哲学和共创演化
+- `third_party/tyme/`：固定版本的历法计算依赖
+- `web/`：Web 壳层、PWA 配置和品牌图标
+
 ## 开发
 
-需要先安装 Flutter，并确保 `flutter` 已加入 `PATH`。
+需要先安装 Flutter，并确保 `flutter` 已加入 `PATH`。仓库命令默认使用 Flutter 中国社区镜像 `pub.flutter-io.cn` 与 `storage.flutter-io.cn`，不依赖 Google 托管地址；已有同名环境变量时会尊重用户配置。
 
 macOS / Linux 使用 Make，直接执行 `make` 会显示帮助：
 
@@ -31,6 +47,7 @@ macOS / Linux 使用 Make，直接执行 `make` 会显示帮助：
 make
 make run
 make build
+make check
 ```
 
 Windows PowerShell：
@@ -39,6 +56,7 @@ Windows PowerShell：
 .\scripts\guanwo.ps1
 .\scripts\guanwo.ps1 run
 .\scripts\guanwo.ps1 build
+.\scripts\guanwo.ps1 check
 ```
 
 Windows CMD：
@@ -47,6 +65,13 @@ Windows CMD：
 scripts\guanwo.cmd
 scripts\guanwo.cmd run
 scripts\guanwo.cmd build
+scripts\guanwo.cmd check
 ```
 
-`build` 的 Web 产物位于 `build/web`。另外还提供 `get`、`analyze`、`test` 和 `clean` 命令。
+`build` 的 Web 产物位于 `build/web`。`check` 会统一检查格式、静态分析和测试；另外还提供 `get`、`format`、`analyze`、`test` 和 `clean` 命令。
+
+## 参与与授权
+
+提交代码、设计、翻译或思想讨论前，请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。安全问题请按 [SECURITY.md](SECURITY.md) 私密报告。
+
+项目原创代码和内容采用 [MIT License](LICENSE)。内置字体与历法库保留各自许可证，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

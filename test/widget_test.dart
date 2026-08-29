@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:bazi_calendar/main.dart';
-import 'package:bazi_calendar/app_localizations.dart';
-import 'package:bazi_calendar/bazi_profile.dart';
+import 'package:guanwo/main.dart';
+import 'package:guanwo/app_localizations.dart';
+import 'package:guanwo/bazi_profile.dart';
 import 'package:flutter/material.dart';
 import 'package:tyme/tyme.dart';
 
