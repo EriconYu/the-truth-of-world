@@ -12,9 +12,14 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   cupertino_icons: ^1.0.8
+  get: ^4.7.3
   # Vendored from https://github.com/6tail/tyme4dart for reproducible Web builds.
   tyme:
     path: third_party/tyme
+  # Vendored from https://github.com/EdwinXiang/dart_iztro at commit
+  # 74b3b8f1aeb48769570982ea8855d5d5ccb25c4e.
+  dart_iztro:
+    path: third_party/dart_iztro
 
 dev_dependencies:
   flutter_test:

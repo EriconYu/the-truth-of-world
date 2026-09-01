@@ -9,6 +9,14 @@ This project includes the following third-party works. Their licenses apply to t
 - License: MIT
 - Vendored license: [`third_party/tyme/LICENSE`](third_party/tyme/LICENSE)
 
+## dart_iztro 2.5.3
+
+- Copyright (c) 2024 EdwinXiang and contributors.
+- Source: <https://github.com/EdwinXiang/dart_iztro>
+- Vendored commit: `74b3b8f1aeb48769570982ea8855d5d5ccb25c4e`
+- License: MIT
+- Vendored license: [`third_party/dart_iztro/LICENSE`](third_party/dart_iztro/LICENSE)
+
 ## Source Han Sans CN Regular 1.000
 
 - Copyright 2014 Adobe Systems Incorporated. All Rights Reserved.

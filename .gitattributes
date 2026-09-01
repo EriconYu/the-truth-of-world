@@ -6,3 +6,6 @@
 *.png binary
 *.ttf binary
 *.woff2 binary
+
+# Preserve vendored upstream formatting; whitespace checks apply to project code.
+third_party/dart_iztro/** whitespace=-trailing-space
