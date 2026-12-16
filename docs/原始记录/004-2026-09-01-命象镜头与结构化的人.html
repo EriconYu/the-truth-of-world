@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>命象镜头：八字、紫微与结构化的人</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f3ee;color:#222e2b;font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main,nav{max-width:760px;margin:auto;padding:clamp(20px,5vw,58px);background:#fff}
+nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:14px;font-size:14px;background:#f4f3ee}
+nav a{margin-right:auto}
+a{color:#135953;text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.5;text-wrap:balance}
+h1{margin:0 0 16px;letter-spacing:1px;font-size:clamp(26px,4vw,34px)}
+button,input{font:inherit;border:1px solid #cbd5ce;padding:6px 10px;background:white;color:#165851;border-radius:5px}
+button{cursor:pointer}
+button:last-of-type,button:hover{background:#155650;color:#fff;border-color:#155650}
+[role=status]{font-size:13px;flex-basis:100%;color:#5a6965}
+small{color:#6c756f}
+input{width:100%;margin:12px 0 18px}
+.entry{padding:22px 0;border-top:1px solid #dbe1db}
+.entry h2{font-size:21px;margin:6px 0}
+.entry p{color:#5a605d;margin:6px 0 10px}
+.entry span{letter-spacing:1px;color:#97442c;font-weight:600}
+.entry footer{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}
+@media(max-width:440px){nav{gap:5px;font-size:13px;padding:12px}button{padding:6px}}
+@media print{nav,input{display:none}body{background:white}}
+</style>
+<body>
+<nav>
+<a href="../总目录.html">‹ 总目录</a>
+<button data-part="title">复制标题</button><button data-part="summary">复制摘要</button><button data-part="article">复制正文</button>
+<span role="status">正文含署名和日期，标题单独复制。</span>
+</nav>
+<main>
+<h1 id="title">命象镜头：八字、紫微与结构化的人</h1>
+<section id="article" style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.95;letter-spacing:0.45px;color:#262e2c;overflow-wrap:anywhere">
+<p style="margin:0;padding-bottom:14px;border-bottom:1px solid #d7dfd9;font-size:13px;letter-spacing:1.5px;color:#586761"><strong>观我手记</strong>　004 原文　·　2026.09.01</p>
+<p id="summary" style="margin:24px 0 12px;font-size:17px;color:#163e39">当八字与紫微面对同一个人，哪些东西能计算，哪些只能由当事人说出？</p>
+<p style="margin:0 0 30px;color:#68736e;font-size:13px;line-height:1.8">发起人 EriconYu 与 AI · ChatGPT5.6-sol 共创。 2026 年 12 月 16 日由 AI · Codex · gpt-6.3-astra 添加导语并排版。</p>
+<p style="margin:0 0 16px">“观我”不会把八字和紫微斗数做成两套互相竞争的结论。它们是观察同一个人的两种坐标系：八字偏向气势、关系动力与时间节律；紫微偏向宫位、生活空间、星曜作用与限运移动。</p>
+<h2 style="margin:34px 0 14px;font-size:21px;line-height:1.55;color:#155650">系统边界</h2>
+<ul style="padding-left:21px">
+<li style="margin:8px 0"><code style="overflow-wrap:anywhere;word-break:break-all;font-size:.94em;color:#245850">tyme4dart</code> 继续提供八字所需的历法事实。</li>
+<li style="margin:8px 0"><code style="overflow-wrap:anywhere;word-break:break-all;font-size:.94em;color:#245850">dart_iztro</code> 作为紫微排盘事实的来源，当前固定为 <code style="overflow-wrap:anywhere;word-break:break-all;font-size:.94em;color:#245850">2.5.3</code> / <code style="overflow-wrap:anywhere;word-break:break-all;font-size:.94em;color:#245850">74b3b8f1aeb48769570982ea8855d5d5ccb25c4e</code>，许可证见 <code style="overflow-wrap:anywhere;word-break:break-all;font-size:.94em;color:#245850">THIRD_PARTY_NOTICES.md</code>。</li>
+<li style="margin:8px 0">两个库都不能直接成为 UI 的数据模型，也不负责生成对人的断语。</li>
+<li style="margin:8px 0">每个镜头都必须先转换为 <code style="overflow-wrap:anywhere;word-break:break-all;font-size:.94em;color:#245850">lib/life_model.dart</code> 中的 <code style="overflow-wrap:anywhere;word-break:break-all;font-size:.94em;color:#245850">StructuralField</code>，再进入可视化、比较和 AI 解释。</li>
+</ul>
+<h2 style="margin:34px 0 14px;font-size:21px;line-height:1.55;color:#155650">共同模型</h2>
+<p style="margin:0 0 16px">一个 <code style="overflow-wrap:anywhere;word-break:break-all;font-size:.94em;color:#245850">PersonField</code> 包含同一个人的：</p>
+<ol style="padding-left:21px">
+<li style="margin:8px 0">一个或多个 <code style="overflow-wrap:anywhere;word-break:break-all;font-size:.94em;color:#245850">StructuralField</code>，分别来自八字、紫微等镜头；</li>
+<li style="margin:8px 0"><code style="overflow-wrap:anywhere;word-break:break-all;font-size:.94em;color:#245850">LifeNode</code>，表示祖脉、家门、自身、相遇、事业、迁移、创造、归属与内在等人生领域；</li>
+<li style="margin:8px 0"><code style="overflow-wrap:anywhere;word-break:break-all;font-size:.94em;color:#245850">LifeLink</code>，表示滋养、制约、吸引、冲突、转化、显露和潜藏；</li>
+<li style="margin:8px 0"><code style="overflow-wrap:anywhere;word-break:break-all;font-size:.94em;color:#245850">LifePhase</code>，表示大运、流年或其他阶段，并允许记录与另一个人的相位偏移；</li>
+<li style="margin:8px 0"><code style="overflow-wrap:anywhere;word-break:break-all;font-size:.94em;color:#245850">LifeObservation</code>，记录真实经历、选择与用户自己的解释。</li>
+</ol>
+<p style="margin:0 0 16px">这使“人”成为稳定对象，而不是某一张命盘的别名。排盘工具只负责提供投影，人生记录负责告诉系统这些结构怎样被实际活出来。</p>
+<h2 style="margin:34px 0 14px;font-size:21px;line-height:1.55;color:#155650">相似球体</h2>
+<p style="margin:0 0 16px"><code style="overflow-wrap:anywhere;word-break:break-all;font-size:.94em;color:#245850">StructuralField.shapeSimilarity</code> 比较的是人生领域的结构形状，而不是年龄、事件数量或吉凶分数。两个结构相似的人可以有不同的现实环境，也可以在不同年龄进入相近阶段。比较流程应分成：</p>
+<pre style="white-space:pre-wrap;margin:18px 0"><code style="overflow-wrap:anywhere;word-break:break-all;font-size:.94em;color:#245850">结构形状 → 相位偏移 → 现实环境 → 实际显化 → 人的确认</code></pre>
+<p style="margin:0 0 16px">UI 中的球体应让用户旋转镜头、切换观测主题、叠加另一个人的球体，并分别查看“结构相似”“相位错开”和“显化差异”。相似性永远不是相同命运的证明。</p>
+<h2 style="margin:34px 0 14px;font-size:21px;line-height:1.55;color:#155650">紫微镜头的第一版映射</h2>
+<p style="margin:0 0 16px">接入 <code style="overflow-wrap:anywhere;word-break:break-all;font-size:.94em;color:#245850">dart_iztro</code> 时，先保留它的原始事实快照，再由 <code style="overflow-wrap:anywhere;word-break:break-all;font-size:.94em;color:#245850">lib/ziwei_lens.dart</code> 做语义映射：</p>
+<table style="table-layout:fixed;border-collapse:collapse;font-size:14px;line-height:1.75;width:100%;margin:20px 0">
+<thead>
+<tr>
+<th style="text-align:left;padding:6px 4px;color:#155650;background:#ecf3ee;border:1px solid #c9d7cf">紫微事实</th>
+<th style="text-align:left;padding:6px 4px;color:#155650;background:#ecf3ee;border:1px solid #c9d7cf">命象模型</th>
+<th style="text-align:left;padding:6px 4px;color:#155650;background:#ecf3ee;border:1px solid #c9d7cf">可视化语言</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:6px 4px;vertical-align:top;border:1px solid #c9d7cf">十二宫</td>
+<td style="padding:6px 4px;vertical-align:top;border:1px solid #c9d7cf"><code style="overflow-wrap:anywhere;word-break:break-all;font-size:.94em;color:#245850">LifeDomain</code></td>
+<td style="padding:6px 4px;vertical-align:top;border:1px solid #c9d7cf">球面上的生活区域</td>
+</tr>
+<tr>
+<td style="padding:6px 4px;vertical-align:top;border:1px solid #c9d7cf">星曜</td>
+<td style="padding:6px 4px;vertical-align:top;border:1px solid #c9d7cf"><code style="overflow-wrap:anywhere;word-break:break-all;font-size:.94em;color:#245850">LifeNode</code> 或节点属性</td>
+<td style="padding:6px 4px;vertical-align:top;border:1px solid #c9d7cf">光点、密度与纹理</td>
+</tr>
+<tr>
+<td style="padding:6px 4px;vertical-align:top;border:1px solid #c9d7cf">四化</td>
+<td style="padding:6px 4px;vertical-align:top;border:1px solid #c9d7cf"><code style="overflow-wrap:anywhere;word-break:break-all;font-size:.94em;color:#245850">LifeLink</code></td>
+<td style="padding:6px 4px;vertical-align:top;border:1px solid #c9d7cf">能量在区域间的迁移</td>
+</tr>
+<tr>
+<td style="padding:6px 4px;vertical-align:top;border:1px solid #c9d7cf">大限、流年</td>
+<td style="padding:6px 4px;vertical-align:top;border:1px solid #c9d7cf"><code style="overflow-wrap:anywhere;word-break:break-all;font-size:.94em;color:#245850">LifePhase</code></td>
+<td style="padding:6px 4px;vertical-align:top;border:1px solid #c9d7cf">进入球体的相位层</td>
+</tr>
+<tr>
+<td style="padding:6px 4px;vertical-align:top;border:1px solid #c9d7cf">用户经历</td>
+<td style="padding:6px 4px;vertical-align:top;border:1px solid #c9d7cf"><code style="overflow-wrap:anywhere;word-break:break-all;font-size:.94em;color:#245850">LifeObservation</code></td>
+<td style="padding:6px 4px;vertical-align:top;border:1px solid #c9d7cf">对结构的现实回声</td>
+</tr>
+</tbody>
+</table>
+<p style="margin:0 0 16px">映射必须保留来源和口径。紫微流派差异不能被隐藏成一个看似客观的总分；AI 解释也必须区分排盘事实、结构映射、用户叙述和推测。</p>
+<h2 style="margin:34px 0 14px;font-size:21px;line-height:1.55;color:#155650">AI 的位置</h2>
+<p style="margin:0 0 16px">AI 是第二观察者，不是命运裁判。它可以比较多个镜头和多个生命记录，指出“结构相似但相位不同”的地方，也要主动展示反例、缺失信息和不确定性。最终意义由正在生活的人确认。</p>
+
+</section>
+</main>
+<script>
+const message = document.querySelector('[role=status]')
+for (const button of document.querySelectorAll('button')) {
+  button.addEventListener('click', async () => {
+    const part = document.getElementById(button.dataset.part)
+    const name = button.textContent.slice(2)
+    try {
+      if (part.id === 'article') {
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([part.outerHTML], {type:'text/html'}),
+          'text/plain': new Blob([part.innerText], {type:'text/plain'})
+        })])
+      } else {
+        await navigator.clipboard.writeText(part.innerText.trim())
+      }
+      message.textContent = name + '已复制'
+    } catch {
+      const selection = getSelection()
+      const range = document.createRange()
+      range.selectNodeContents(part)
+      selection.removeAllRanges()
+      selection.addRange(range)
+      message.textContent = '已选中' + name + '，请手动复制'
+    }
+  })
+}
+</script>
+</body></html>

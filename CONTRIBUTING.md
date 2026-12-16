@@ -7,7 +7,7 @@
 1. 安装 Flutter 3.38.10 或兼容版本，并确保 Dart 满足 `pubspec.yaml` 中的约束。
 2. Fork 仓库并从 `main` 创建短生命周期分支。
 3. 执行 `make get`，Windows 使用 `scripts\guanwo.ps1 get` 或 `scripts\guanwo.cmd get`。
-4. 修改前阅读 `docs/PRODUCT_PHILOSOPHY.md` 和 `docs/EVOLUTION.md`。
+4. 修改前阅读 `docs/原始记录/003-2026-08-29-观我产品哲学与命象模型.md` 和 `docs/原始记录/005-2026-08-29-共创演化记录.md`。
 
 项目的默认依赖源与 Flutter 存储源使用 `flutter-io.cn`，确保中国大陆网络环境可以完成安装和构建。需要使用其他镜像时，可在运行命令前设置 `PUB_HOSTED_URL` 和 `FLUTTER_STORAGE_BASE_URL` 覆盖默认值。
 
@@ -19,7 +19,7 @@
 - 动画应表达生成、制约、时序或位置关系，而不是纯装饰。
 - 出生信息必须继续留在本地处理；引入联网、存储或分析能力前必须先讨论隐私边界。
 - 八字与紫微是不同观察镜头；`tyme4dart`、`dart_iztro` 等计算库必须通过 `lib/life_model.dart` 适配，不应直接决定界面或解释。
-- 重要的人机共创转向应在 `docs/EVOLUTION.md` 中记录参与者、准确模型、原话与实现结果。
+- 重要的人机共创转向应在 `docs/原始记录/005-2026-08-29-共创演化记录.md` 中记录参与者、准确模型、原话与实现结果。
 
 ## 提交前检查
 
